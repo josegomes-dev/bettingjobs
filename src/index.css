@@ -1,41 +1,39 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
-/* JOUW EIGEN CSS HIERONDER */
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.6;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --primary: 174 94% 29%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 174 94% 29%;
+    --accent-foreground: 0 0% 100%;
+    --border: 214.3 31.8% 91.4%;
+    --radius: 0.5rem;
+  }
 }
 
-section {
-  padding: 3rem 2rem;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }
 
-.hero {
-  text-align: center;
-  padding: 4rem 2rem;
+@layer utilities {
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  .container {
+    @apply mx-auto max-w-6xl px-6 sm:px-8 lg:px-10;
+  }
 }
-
-.hero span {
-  color: #0d9488;
-}
-
-.value-props,
-.jobs {
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
-  margin-top: 2rem;
-}
-
-.card {
-  max-width: 260px;
-}
-
-.jobs {
-  background: #f8fafc;
-}
-

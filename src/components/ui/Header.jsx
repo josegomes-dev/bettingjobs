@@ -1,25 +1,22 @@
-import { Link } from "react-router-dom";
+
 
 const Header = () => {
   return (
     <header className="border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
-        {/* Logo / Brand */}
-        <Link to="/" className="text-xl font-bold tracking-tight">
+      <div className="container flex flex-col items-start gap-3 py-4 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:py-0">
+        <a href="/" className="text-xl font-bold tracking-tight">
           BettingJobs<span className="text-accent">.nl</span>
-        </Link>
-
-        {/* Navigation */}
-        <nav className="flex items-center gap-6 text-sm font-medium">
-          <Link to="/employers" className="hover:text-accent transition-colors">
+        </a>
+        <nav className="flex flex-wrap items-center text-sm font-medium">
+          <a href="#employers" className="mr-6 hover:text-accent transition-colors">
             Employers
-          </Link>
-          <Link to="/candidates" className="hover:text-accent transition-colors">
+          </a>
+          <a href="#jobs" className="mr-6 hover:text-accent transition-colors">
             Candidates
-          </Link>
-          <Link to="/about" className="hover:text-accent transition-colors">
+          </a>
+          <a href="#about" className="hover:text-accent transition-colors">
             About
-          </Link>
+          </a>
         </nav>
       </div>
     </header>

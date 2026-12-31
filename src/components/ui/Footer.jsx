@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+
 
 const Footer = () => {
   return (
@@ -9,18 +9,15 @@ const Footer = () => {
         </p>
 
         <nav className="flex justify-center gap-6 text-sm">
-          <Link to="/about" className="hover:text-accent transition-colors">
+          <a href="#about" className="hover:text-accent transition-colors">
             About
-          </Link>
-          <Link to="/employers" className="hover:text-accent transition-colors">
+          </a>
+          <a href="#employers" className="hover:text-accent transition-colors">
             Employers
-          </Link>
-          <Link to="/candidates" className="hover:text-accent transition-colors">
+          </a>
+          <a href="#jobs" className="hover:text-accent transition-colors">
             Candidates
-          </Link>
-          <Link to="/privacy" className="hover:text-accent transition-colors">
-            Privacy
-          </Link>
+          </a>
         </nav>
       </div>
     </footer>

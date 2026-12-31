@@ -1,5 +1,4 @@
 
-import { Link } from "react-router-dom";
 import { Users, Globe, Shield, MapPin, Building2, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,21 +45,21 @@ const Home = () => {
 
   return (
     <>
-      <section className="bg-gradient-to-b from-secondary to-background section-padding">
+      <section className="bg-gradient-to-b from-secondary to-background py-24 md:py-32">
         <div className="container text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-            Betting & iGaming Jobs<br />
-            <span className="text-accent">in the Netherlands</span>
+            Betting & iGaming Jobs in the Netherlands
           </h1>
+
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            Connecting Dutch talent with licensed betting and iGaming companies in the Netherlands and Malta.
+            Connecting Dutch-speaking talent with licensed betting and iGaming employers in the Netherlands and Malta.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="text-base">
-              <Link to="/employers">For Employers</Link>
+              <a href="#employers">For Employers</a>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-base">
-              <Link to="/candidates">For Candidates</Link>
+              <a href="#jobs">For Candidates</a>
             </Button>
           </div>
         </div>
@@ -68,7 +67,7 @@ const Home = () => {
 
       <section className="section-padding">
         <div className="container">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-12">
+          <h2 id="employers" className="text-2xl md:text-3xl font-bold text-center mb-12">
             Why Choose BettingJobs.nl?
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -89,13 +88,13 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="section-padding bg-secondary/50">
+      <section id="jobs" className="section-padding bg-secondary/50">
         <div className="container">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
-            Featured Opportunities
+            Examples of iGaming roles
           </h2>
           <p className="text-muted-foreground text-center mb-12 max-w-xl mx-auto">
-            Sample positions from leading iGaming companies seeking Dutch talent.
+            Illustrative roles only. Verified vacancies will be added as the job board develops.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {sampleJobs.map((job, index) => (
@@ -124,22 +123,22 @@ const Home = () => {
           </div>
           <div className="text-center mt-8">
             <Button asChild variant="outline">
-              <Link to="/candidates">View All Opportunities</Link>
+              <a href="#about">About BettingJobs.nl</a>
             </Button>
           </div>
         </div>
       </section>
 
       <section className="section-padding">
-        <div className="container max-w-3xl text-center">
+        <div id="about" className="container max-w-3xl text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-6">
             The Dutch iGaming Talent Platform
           </h2>
           <p className="text-muted-foreground text-lg mb-6">
-            BettingJobs.nl is the dedicated recruitment platform for the Netherlands' growing regulated betting and iGaming industry. We connect qualified Dutch-speaking professionals with licensed operators seeking local talent.
+            BettingJobs.nl is a niche recruitment platform for the Netherlands’ regulated betting and iGaming market. We connect Dutch-speaking professionals with licensed operators looking to grow locally.
           </p>
           <p className="text-muted-foreground">
-            Whether you're an operator looking to build your Dutch team or a professional seeking opportunities in the iGaming sector, we're here to facilitate meaningful connections.
+            Whether you are hiring for the Dutch market or exploring your next move in iGaming, BettingJobs.nl helps connect the right people.
           </p>
         </div>
       </section>
