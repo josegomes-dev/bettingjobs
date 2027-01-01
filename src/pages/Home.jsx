@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ArrowUpRight, Building2, Clock, MapPin, Search, ShieldCheck } from "lucide-react";
 import jobs from "../data/jobs.json";
+import { cities, regions } from "../jobNavigation";
+import Explore from "../Explore";
 
 const countries = { NL: "Nederland", BE: "België" };
 const categories = [...new Set(jobs.map(job => job.category))];
@@ -36,14 +38,15 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("all");
   const [category, setCategory] = useState("all");
+  const [city,setCity]=useState("all"); const [region,setRegion]=useState("all");
   const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
   const filtered = activeJobs.filter(job => {
     const haystack = normalize([job.title, job.company, job.city, countries[job.country], job.category, job.summary].join(" "));
     return (country === "all" || job.country === country)
-      && (category === "all" || job.category === category)
+      && (category === "all" || job.category === category) && (city==="all" || cities(job).includes(city)) && (region==="all" || regions(job).includes(region))
       && words.every(word => haystack.includes(word));
   });
-  const reset = () => { setQuery(""); setCountry("all"); setCategory("all"); };
+  const reset = () => { setQuery(""); setCountry("all"); setCategory("all"); setCity("all"); setRegion("all"); };
   const jump = () => document.getElementById("jobs")?.scrollIntoView({ behavior: "smooth" });
 
   return (
@@ -76,20 +79,20 @@ export default function Home() {
       <section id="jobs" className="bg-secondary/50 py-12 md:py-16">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div><h2 className="text-2xl font-bold tracking-tight md:text-3xl">Actuele iGaming-vacatures</h2><p className="mt-2 text-sm text-muted-foreground">Filter op land, vakgebied of trefwoord.</p></div>
+            <div><h2 className="text-2xl font-bold tracking-tight md:text-3xl">Actuele iGaming-vacatures</h2><p className="mt-2 text-sm text-muted-foreground">Filter op land, stad, regio, vakgebied of trefwoord.</p></div>
             <label className="text-sm font-medium">Vakgebied
               <select aria-label="Vakgebied" className="ml-2 rounded-lg border border-border bg-white px-3 py-2 text-sm" value={category} onChange={event => setCategory(event.target.value)}>
                 <option value="all">Alle vakgebieden</option>{categories.map(item => <option value={item} key={item}>{item}</option>)}
               </select>
             </label>
           </div>
-          <div className="my-6 flex flex-wrap items-center gap-2">
+          <div className="mt-4 flex flex-wrap items-center gap-3"><label className="text-sm">Stad <select className="rounded border px-3 py-2" value={city} onChange={e=>setCity(e.target.value)}><option value="all">Alle steden</option>{[...new Set(activeJobs.flatMap(cities))].sort().map(c=><option key={c}>{c}</option>)}</select></label><label className="text-sm">Regio <select className="rounded border px-3 py-2" value={region} onChange={e=>setRegion(e.target.value)}><option value="all">Alle regio’s</option>{[...new Set(activeJobs.flatMap(regions))].sort().map(r=><option key={r}>{r}</option>)}</select></label></div><div className="my-6 flex flex-wrap items-center gap-2">
             {["all", "NL", "BE"].map(code => (
               <button key={code} type="button" aria-pressed={country === code} onClick={() => setCountry(code)} className={"rounded-lg border px-4 py-2 text-sm font-semibold transition-colors " + (country === code ? "border-accent bg-accent text-white" : "border-border bg-white text-foreground hover:border-accent")}>
                 {code === "all" ? "Alle landen" : countries[code]}
               </button>
             ))}
-            {(query || country !== "all" || category !== "all") && <button type="button" onClick={reset} className="ml-1 px-2 py-2 text-sm font-medium text-accent underline">Filters wissen</button>}
+            {(query || country !== "all" || category !== "all" || city !== "all" || region !== "all") && <button type="button" onClick={reset} className="ml-1 px-2 py-2 text-sm font-medium text-accent underline">Filters wissen</button>}
             <p className="ml-auto text-sm text-muted-foreground" aria-live="polite">{filtered.length} {filtered.length === 1 ? "vacature" : "vacatures"} gevonden</p>
           </div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -100,10 +103,11 @@ export default function Home() {
         </div>
       </section>
 
+      <Explore jobs={jobs} country="NL" />
       <section id="about" className="py-12 md:py-16">
         <div className="container max-w-3xl text-center">
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Over BettingJobs.nl</h2>
-          <p className="mt-4 leading-relaxed text-muted-foreground">BettingJobs.nl is een onafhankelijk vacatureplatform in ontwikkeling voor professionals in de Nederlandse en Belgische iGaming-sector. Wij verzamelen vacatures uit openbare carrièrepagina's en verwijzen rechtstreeks door. Wij zijn geen werkgever en verwerken geen sollicitaties.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">BettingJobs.nl is een onafhankelijk vacatureplatform in ontwikkeling voor professionals in de Nederlandse en Belgische iGaming-sector. Wij verzamelen vacatures uit openbare carrièrepagina's en verwijzen rechtstreeks door. Wij zijn geen werkgever, verwerken geen sollicitaties en zijn niet verbonden aan BettingJobs.com.</p>
         </div>
       </section>
       <section id="employers" className="border-t border-border py-12">
