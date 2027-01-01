@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "build:be": "vite build --config vite.be.config.js && node scripts/finish-be.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

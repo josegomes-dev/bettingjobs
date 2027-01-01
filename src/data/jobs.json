@@ -109,7 +109,8 @@
     "summary": "Geef technische richting, coach engineers en verbeter de kwaliteit van softwareontwikkeling.",
     "url": "https://www.gaming1.com/en/hr/offer/details/1027?CountryCode=BE",
     "checkedOn": "2026-12-31",
-    "reviewBy": "2027-01-14"
+    "reviewBy": "2027-01-14",
+    "summaryFr": "Définissez l’orientation technique, accompagnez les ingénieurs et améliorez la qualité du développement logiciel."
   },
   {
     "id": "be-ai-1025",
@@ -123,7 +124,8 @@
     "summary": "Ontwikkel betrouwbare AI-toepassingen en werk samen met teams voor data, governance en security.",
     "url": "https://www.gaming1.com/en/hr/offer/details/1025?CountryCode=BE",
     "checkedOn": "2026-12-31",
-    "reviewBy": "2027-01-14"
+    "reviewBy": "2027-01-14",
+    "summaryFr": "Développez des applications IA fiables en collaboration avec les équipes data, gouvernance et sécurité."
   },
   {
     "id": "be-data-1023",
@@ -137,7 +139,8 @@
     "summary": "Ontwerp datamodellen en pijplijnen met SQL en Python; versterk datakwaliteit en herbruikbaarheid.",
     "url": "https://www.gaming1.com/en/hr/offer/details/1023?CountryCode=BE",
     "checkedOn": "2026-12-31",
-    "reviewBy": "2027-01-14"
+    "reviewBy": "2027-01-14",
+    "summaryFr": "Concevez des modèles et pipelines de données avec SQL et Python, en renforçant la qualité et la réutilisation."
   },
   {
     "id": "be-front-1021",
@@ -151,7 +154,8 @@
     "summary": "Bouw en onderhoud webapplicaties met React en TypeScript in productteams.",
     "url": "https://www.gaming1.com/en/hr/offer/details/1021?CountryCode=BE",
     "checkedOn": "2026-12-31",
-    "reviewBy": "2027-01-14"
+    "reviewBy": "2027-01-14",
+    "summaryFr": "Développez et maintenez des applications web avec React et TypeScript au sein des équipes produit."
   },
   {
     "id": "be-design-1013",
@@ -165,7 +169,8 @@
     "summary": "Ontwerp heldere account- en complianceprocessen op basis van onderzoek en toegankelijkheid.",
     "url": "https://www.gaming1.com/en/hr/offer/details/1013?CountryCode=BE",
     "checkedOn": "2026-12-31",
-    "reviewBy": "2027-01-14"
+    "reviewBy": "2027-01-14",
+    "summaryFr": "Concevez des parcours compte et conformité clairs, fondés sur la recherche utilisateur et l’accessibilité."
   },
   {
     "id": "be-crm-1009",
@@ -179,6 +184,7 @@
     "summary": "Ondersteun CRM-processen, rapportages en kwaliteitscontrole voor de Belgische markt.",
     "url": "https://www.gaming1.com/en/hr/offer/details/1009?CountryCode=BE",
     "checkedOn": "2026-12-31",
-    "reviewBy": "2027-01-14"
+    "reviewBy": "2027-01-14",
+    "summaryFr": "Contribuez aux processus CRM, aux rapports et au contrôle qualité pour le marché belge."
   }
 ]
